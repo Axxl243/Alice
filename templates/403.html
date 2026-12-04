@@ -1,0 +1,12 @@
+{% extends 'Plantilla.html' %}
+
+{% block titulo %}Sin permiso{% endblock %}
+
+{% block cabecera %}Acceso restringido{% endblock %}
+
+{% block main %}
+<div class="card-form">
+    <p>No tienes permiso para entrar a esta sección.</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Volver a la tienda</a>
+</div>
+{% endblock %}

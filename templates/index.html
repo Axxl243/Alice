@@ -35,7 +35,9 @@
             <span class="etiqueta">{{ p.categoria }} · {{ p.compania }}</span>
             <h3>{{ p.nombre }}</h3>
             <p class="precio">${{ "%.2f"|format(p.precio) }}</p>
-            <button type="button" class="btn-agregar">Agregar al carrito</button>
+            <button type="button" class="btn-agregar"
+                    data-id="{{ p.id }}" data-nombre="{{ p.nombre }}"
+                    data-precio="{{ '%.2f'|format(p.precio) }}">Agregar al carrito</button>
         </article>
         {% endfor %}
     </div>

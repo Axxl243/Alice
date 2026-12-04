@@ -1,0 +1,82 @@
+{% extends 'Plantilla.html' %}
+
+{% block titulo %}{% if producto_id %}Editar producto{% else %}Nuevo producto{% endif %}{% endblock %}
+
+{% block cabecera %}{% if producto_id %}Editar producto{% else %}Nuevo producto{% endif %}{% endblock %}
+
+{% block main %}
+<div class="card-form card-form-ancha">
+
+    {% if errores %}
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            {% for e in errores %}<li>{{ e }}</li>{% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    {# enctype="multipart/form-data" es OBLIGATORIO para poder subir archivos #}
+    <form method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" maxlength="120"
+                   value="{{ valores.get('nombre', '') }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción (opcional)</label>
+            <textarea class="form-control" id="descripcion" name="descripcion" rows="3" maxlength="2000">{{ valores.get('descripcion', '') }}</textarea>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-6 mb-3">
+                <label for="precio" class="form-label">Precio</label>
+                <input type="number" class="form-control" id="precio" name="precio" step="0.01" min="0.01"
+                       value="{{ valores.get('precio', '') }}" required>
+            </div>
+            <div class="col-sm-6 mb-3">
+                <label for="stock" class="form-label">Stock</label>
+                <input type="number" class="form-control" id="stock" name="stock" step="1" min="0"
+                       value="{{ valores.get('stock', '') }}" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-6 mb-3">
+                <label for="id_categoria" class="form-label">Categoría</label>
+                <select class="form-select" id="id_categoria" name="id_categoria" required>
+                    <option value="">Elige una...</option>
+                    {% for id, nombre in categorias %}
+                        <option value="{{ id }}" {% if valores.get('id_categoria') == id|string %}selected{% endif %}>{{ nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-sm-6 mb-3">
+                <label for="id_compania" class="form-label">Marca</label>
+                <select class="form-select" id="id_compania" name="id_compania" required>
+                    <option value="">Elige una...</option>
+                    {% for id, nombre in companias %}
+                        <option value="{{ id }}" {% if valores.get('id_compania') == id|string %}selected{% endif %}>{{ nombre }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="imagen" class="form-label">Imagen (JPG, PNG o WEBP, máximo 2 MB)</label>
+            {% if imagen_actual %}
+                <div class="mb-2">
+                    <img src="{{ url_for('static', filename='img/' ~ imagen_actual) }}" alt="Imagen actual" class="imagen-actual">
+                    <small class="d-block text-secondary">Imagen actual. Si subes otra, la reemplaza.</small>
+                </div>
+            {% endif %}
+            <input type="file" class="form-control" id="imagen" name="imagen" accept="image/jpeg,image/png,image/webp">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="{{ url_for('admin') }}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}
